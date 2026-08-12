@@ -316,14 +316,15 @@ Bonus không thay thế phần điểm bắt buộc:
 - [ ] `reflection.md` có ba 5 Whys analyses và improvement log.
 - [ ] `solution/solution.py` là bản hoàn thiện của `template.py`.
 - [ ] Không commit `.env`, API key hoặc dữ liệu giảng viên cung cấp ngoài repo.
-## Presentation demo
+## Demo thuyết trình
 
-Launch the artifact-backed evaluation dashboard:
+Chạy dashboard đánh giá và khung chat RAG trực tiếp:
 
 ```powershell
 .\.venv\Scripts\python.exe demo_server.py
 ```
 
-The browser opens at `http://127.0.0.1:8080/demo/`. The dashboard reads the
-current files in `artifacts/`, so rerunning the benchmark automatically updates
-the presentation. Click any case row to inspect its answer and retrieved evidence.
+Trình duyệt mở tại `http://127.0.0.1:8080/demo/`. Dashboard đọc trực tiếp các
+file trong `artifacts/`, vì vậy chạy lại benchmark sẽ tự cập nhật số liệu. Click
+vào một tình huống để xem answer và evidence. Khung chat dùng `OPENAI_API_KEY`
+trong `.env`, trả lời bằng tiếng Việt và hiển thị các chunks đã truy xuất.

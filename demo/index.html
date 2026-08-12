@@ -3,60 +3,72 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Northstar AI Evaluation Lab</title>
+  <title>Northstar — Đánh giá Trợ lý AI</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="chat.css">
 </head>
 <body>
   <div class="noise"></div>
   <aside class="rail">
-    <div class="brand"><span class="brand-mark">N</span><span>Northstar<br><b>Eval Lab</b></span></div>
+    <div class="brand"><span class="brand-mark">N</span><span>Northstar<br><b>AI Lab</b></span></div>
     <nav>
-      <button class="nav active" data-target="overview"><span>01</span> Overview</button>
-      <button class="nav" data-target="metrics"><span>02</span> Metrics</button>
-      <button class="nav" data-target="cases"><span>03</span> Cases</button>
-      <button class="nav" data-target="failures"><span>04</span> Failures</button>
+      <button class="nav active" data-target="overview"><span>01</span> Tổng quan</button>
+      <button class="nav" data-target="metrics"><span>02</span> Chỉ số</button>
+      <button class="nav" data-target="cases"><span>03</span> Tình huống</button>
+      <button class="nav" data-target="failures"><span>04</span> Lỗi</button>
+      <button class="nav" data-target="chat"><span>05</span> Chat trực tiếp</button>
     </nav>
-    <div class="rail-footer"><i></i><span>Live artifact</span><small id="model">loading</small></div>
+    <div class="rail-footer"><i></i><span>Dữ liệu thực</span><small id="model">đang tải</small></div>
   </aside>
 
   <main>
     <header>
-      <div><p class="eyebrow">AI EVALUATION / BENCHMARK REPORT</p><h1>Is the assistant<br><em>ready to deploy?</em></h1></div>
-      <div class="header-meta"><span>RUN <b id="run-date">—</b></span><span>DATASET <b>20 GOLDEN QA</b></span></div>
+      <div><p class="eyebrow">BÁO CÁO ĐÁNH GIÁ / BENCHMARK AI</p><h1>Trợ lý đã sẵn sàng<br><em>để triển khai?</em></h1></div>
+      <div class="header-meta"><span>NGÀY CHẠY <b id="run-date">—</b></span><span>DỮ LIỆU <b>20 GOLDEN QA</b></span></div>
     </header>
 
     <section id="overview" class="section hero-grid">
       <article class="pass-card panel">
-        <div class="panel-label">QUALITY GATE</div>
-        <div class="score-ring" id="score-ring"><div><strong id="pass-rate">—</strong><small>PASS RATE</small></div></div>
-        <div class="gate" id="gate"><span></span>Assessing...</div>
+        <div class="panel-label">CỔNG CHẤT LƯỢNG</div>
+        <div class="score-ring" id="score-ring"><div><strong id="pass-rate">—</strong><small>TỶ LỆ ĐẠT</small></div></div>
+        <div class="gate" id="gate"><span></span>Đang đánh giá...</div>
         <p id="pass-copy"></p>
       </article>
       <article class="panel story">
-        <div class="panel-label">EXECUTIVE SIGNAL</div>
-        <h2>Retrieval is strong.<br><span>Generation needs work.</span></h2>
-        <p>The system usually finds the right policy evidence, but grounded answer quality drops on multi-policy and adversarial questions.</p>
-        <div class="signal-row"><div><small>Strongest</small><b id="strongest">—</b></div><div><small>Weakest</small><b id="weakest">—</b></div></div>
+        <div class="panel-label">KẾT LUẬN CHÍNH</div>
+        <h2>Truy xuất tốt.<br><span>Sinh câu trả lời cần cải thiện.</span></h2>
+        <p>Hệ thống thường tìm đúng bằng chứng chính sách, nhưng chất lượng grounded answer giảm ở câu hỏi đa chính sách và đối kháng.</p>
+        <div class="signal-row"><div><small>Mạnh nhất</small><b id="strongest">—</b></div><div><small>Yếu nhất</small><b id="weakest">—</b></div></div>
       </article>
-      <article class="panel distribution"><div class="panel-label">DATASET MIX</div><div id="difficulty-bars"></div></article>
+      <article class="panel distribution"><div class="panel-label">PHÂN BỐ DATASET</div><div id="difficulty-bars"></div></article>
     </section>
 
     <section id="metrics" class="section">
-      <div class="section-head"><div><p class="eyebrow">FIVE-METRIC PIPELINE</p><h2>Where quality is won—or lost</h2></div><p>Retriever metrics diagnose evidence selection. Answer metrics diagnose how the model uses it.</p></div>
+      <div class="section-head"><div><p class="eyebrow">PIPELINE NĂM CHỈ SỐ</p><h2>Chất lượng được tạo ra — hoặc mất đi — ở đâu?</h2></div><p>Chỉ số retriever đo việc chọn bằng chứng. Chỉ số answer đo cách mô hình sử dụng bằng chứng đó.</p></div>
       <div id="metric-grid" class="metric-grid"></div>
     </section>
 
     <section id="cases" class="section">
-      <div class="section-head"><div><p class="eyebrow">CASE EXPLORER</p><h2>20 questions, every trace inspectable</h2></div><div class="filters"><button class="chip active" data-filter="all">All</button><button class="chip" data-filter="passed">Passed</button><button class="chip" data-filter="failed">Failed</button></div></div>
-      <div class="table-wrap panel"><table><thead><tr><th>ID</th><th>Difficulty</th><th>Question</th><th>Recall</th><th>Faith.</th><th>Overall</th><th>Status</th></tr></thead><tbody id="case-body"></tbody></table></div>
+      <div class="section-head"><div><p class="eyebrow">KHÁM PHÁ TÌNH HUỐNG</p><h2>20 câu hỏi, toàn bộ trace đều kiểm tra được</h2></div><div class="filters"><button class="chip active" data-filter="all">Tất cả</button><button class="chip" data-filter="passed">Đạt</button><button class="chip" data-filter="failed">Chưa đạt</button></div></div>
+      <div class="table-wrap panel"><table><thead><tr><th>ID</th><th>Độ khó</th><th>Câu hỏi</th><th>Recall</th><th>Faith.</th><th>Tổng</th><th>Trạng thái</th></tr></thead><tbody id="case-body"></tbody></table></div>
     </section>
 
     <section id="failures" class="section">
-      <div class="section-head"><div><p class="eyebrow">FAILURE ANALYSIS</p><h2>Turn failures into a roadmap</h2></div><p>Prioritize safety and grounding before optimizing average scores.</p></div>
-      <div class="failure-layout"><article class="panel"><div class="panel-label">FAILURE TAXONOMY</div><div id="failure-bars"></div></article><article class="panel recommendations"><div class="panel-label">NEXT ACTIONS</div><ol><li><b>Ground every claim</b><span>Add entailment and authority checks.</span></li><li><b>Structure safe refusals</b><span>Refuse, explain, and redirect.</span></li><li><b>Expand cross-policy retrieval</b><span>Fetch linked refund and scholarship rules.</span></li></ol></article></div>
+      <div class="section-head"><div><p class="eyebrow">PHÂN TÍCH LỖI</p><h2>Biến lỗi thành lộ trình cải thiện</h2></div><p>Ưu tiên an toàn và grounding trước khi tối ưu điểm trung bình.</p></div>
+      <div class="failure-layout"><article class="panel"><div class="panel-label">PHÂN LOẠI LỖI</div><div id="failure-bars"></div></article><article class="panel recommendations"><div class="panel-label">HÀNH ĐỘNG TIẾP THEO</div><ol><li><b>Ground mọi claim</b><span>Thêm kiểm tra entailment và thẩm quyền.</span></li><li><b>Chuẩn hóa từ chối an toàn</b><span>Từ chối, giải thích và chuyển hướng.</span></li><li><b>Mở rộng truy xuất đa chính sách</b><span>Lấy cả quy định refund và scholarship liên quan.</span></li></ol></article></div>
+    </section>
+
+    <section id="chat" class="section">
+      <div class="section-head"><div><p class="eyebrow">LIVE RAG ASSISTANT</p><h2>Hỏi trực tiếp trợ lý Northstar</h2></div><p>Nhập câu hỏi về lịch học, đăng ký, học phí, học bổng, điểm số hoặc bảo mật. Câu trả lời dùng corpus thật và hiển thị nguồn truy xuất.</p></div>
+      <div class="chat-shell panel">
+        <div id="messages" class="messages"><div class="message bot"><span>NORTHSTAR AI</span><p>Xin chào! Hãy hỏi tôi một câu về dịch vụ sinh viên Northstar.</p></div></div>
+        <div class="suggestions"><button>Học phí mỗi tín chỉ là bao nhiêu?</button><button>Điều kiện gia hạn học bổng là gì?</button><button>Nếu dừng đi học sau census thì sao?</button></div>
+        <form id="chat-form"><textarea id="chat-input" rows="1" maxlength="2000" placeholder="Nhập câu hỏi của bạn..." required></textarea><button type="submit" id="send-button">Gửi <span>↗</span></button></form>
+        <p class="chat-note">Demo gọi OpenAI API và chỉ trả lời từ corpus. Không nhập mật khẩu, OTP hoặc dữ liệu cá nhân.</p>
+      </div>
     </section>
   </main>
 
