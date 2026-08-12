@@ -18,6 +18,27 @@ CORPUS = ROOT / "data" / "student_services"
 _assistant: DomainAssistant | None = None
 _assistant_lock = threading.Lock()
 
+VIETNAMESE_QUERY_EXPANSIONS = {
+    "lịch học": "academic calendar classes deadlines",
+    "đăng ký": "course registration add drop prerequisite",
+    "môn học": "course registration class",
+    "học phí": "tuition payment fee refund registered credit",
+    "hoàn tiền": "tuition refund reversal",
+    "học bổng": "scholarship merit eligibility renewal",
+    "gia hạn": "renewal requirements review",
+    "điểm": "grade grading GPA appeal",
+    "điểm danh": "attendance absence sessions",
+    "nghỉ học": "leave absence withdrawal",
+    "rút môn": "course withdrawal drop",
+    "tốt nghiệp": "graduation degree conferral requirements",
+    "thực tập": "internship placement hours",
+    "khiếu nại": "complaint appeal review",
+    "bảo mật": "privacy security account password authentication",
+    "mật khẩu": "password account security",
+    "tín chỉ": "credits credit load",
+    "điều kiện": "requirements eligibility conditions",
+}
+
 
 def get_assistant() -> DomainAssistant:
     global _assistant
@@ -31,7 +52,13 @@ def get_assistant() -> DomainAssistant:
 
 def answer_chat(message: str) -> dict[str, Any]:
     assistant = get_assistant()
-    chunks = assistant.retriever.retrieve(message, assistant.top_k)
+    expansion = " ".join(
+        english
+        for vietnamese, english in VIETNAMESE_QUERY_EXPANSIONS.items()
+        if vietnamese in message.casefold()
+    )
+    retrieval_query = f"{message} {expansion}".strip()
+    chunks = assistant.retriever.retrieve(retrieval_query, assistant.top_k)
     contexts = "\n\n".join(
         f"[Nguồn {index} | {chunk.source_doc}]\n{chunk.text}"
         for index, chunk in enumerate(chunks, start=1)

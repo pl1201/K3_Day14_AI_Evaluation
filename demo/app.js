@@ -55,7 +55,14 @@ function addMessage(type,text,sources=[]){
 async function ask(message){
   addMessage('user',message);sendButton.disabled=true;chatInput.disabled=true;
   const typing=document.createElement('div');typing.className='message bot';typing.innerHTML='<span>NORTHSTAR AI</span><div class="typing"><i></i><i></i><i></i></div>';messages.append(typing);messages.scrollTop=messages.scrollHeight;
-  try{const res=await fetch('../api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message})});const data=await res.json();typing.remove();if(!res.ok)throw new Error(data.error||'Không thể xử lý yêu cầu.');addMessage('bot',data.answer,data.sources)}catch(err){typing.remove();addMessage('error',err.message)}finally{sendButton.disabled=false;chatInput.disabled=false;chatInput.focus()}
+  try{
+    const res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message})});
+    const contentType=res.headers.get('content-type')||'';
+    if(!contentType.includes('application/json'))throw new Error('Server hiện tại không hỗ trợ chat. Hãy dừng server cũ và chạy lại: .\\.venv\\Scripts\\python.exe demo_server.py');
+    const data=await res.json();typing.remove();
+    if(!res.ok)throw new Error(data.error||'Không thể xử lý yêu cầu.');
+    addMessage('bot',data.answer,data.sources);
+  }catch(err){typing.remove();addMessage('error',err.message)}finally{sendButton.disabled=false;chatInput.disabled=false;chatInput.focus()}
 }
 chatForm.onsubmit=e=>{e.preventDefault();const message=chatInput.value.trim();if(message){chatInput.value='';ask(message)}};
 document.querySelectorAll('.suggestions button').forEach(b=>b.onclick=()=>ask(b.textContent));
