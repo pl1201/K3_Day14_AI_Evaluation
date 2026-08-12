@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Northstar AI Evaluation Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="noise"></div>
+  <aside class="rail">
+    <div class="brand"><span class="brand-mark">N</span><span>Northstar<br><b>Eval Lab</b></span></div>
+    <nav>
+      <button class="nav active" data-target="overview"><span>01</span> Overview</button>
+      <button class="nav" data-target="metrics"><span>02</span> Metrics</button>
+      <button class="nav" data-target="cases"><span>03</span> Cases</button>
+      <button class="nav" data-target="failures"><span>04</span> Failures</button>
+    </nav>
+    <div class="rail-footer"><i></i><span>Live artifact</span><small id="model">loading</small></div>
+  </aside>
+
+  <main>
+    <header>
+      <div><p class="eyebrow">AI EVALUATION / BENCHMARK REPORT</p><h1>Is the assistant<br><em>ready to deploy?</em></h1></div>
+      <div class="header-meta"><span>RUN <b id="run-date">—</b></span><span>DATASET <b>20 GOLDEN QA</b></span></div>
+    </header>
+
+    <section id="overview" class="section hero-grid">
+      <article class="pass-card panel">
+        <div class="panel-label">QUALITY GATE</div>
+        <div class="score-ring" id="score-ring"><div><strong id="pass-rate">—</strong><small>PASS RATE</small></div></div>
+        <div class="gate" id="gate"><span></span>Assessing...</div>
+        <p id="pass-copy"></p>
+      </article>
+      <article class="panel story">
+        <div class="panel-label">EXECUTIVE SIGNAL</div>
+        <h2>Retrieval is strong.<br><span>Generation needs work.</span></h2>
+        <p>The system usually finds the right policy evidence, but grounded answer quality drops on multi-policy and adversarial questions.</p>
+        <div class="signal-row"><div><small>Strongest</small><b id="strongest">—</b></div><div><small>Weakest</small><b id="weakest">—</b></div></div>
+      </article>
+      <article class="panel distribution"><div class="panel-label">DATASET MIX</div><div id="difficulty-bars"></div></article>
+    </section>
+
+    <section id="metrics" class="section">
+      <div class="section-head"><div><p class="eyebrow">FIVE-METRIC PIPELINE</p><h2>Where quality is won—or lost</h2></div><p>Retriever metrics diagnose evidence selection. Answer metrics diagnose how the model uses it.</p></div>
+      <div id="metric-grid" class="metric-grid"></div>
+    </section>
+
+    <section id="cases" class="section">
+      <div class="section-head"><div><p class="eyebrow">CASE EXPLORER</p><h2>20 questions, every trace inspectable</h2></div><div class="filters"><button class="chip active" data-filter="all">All</button><button class="chip" data-filter="passed">Passed</button><button class="chip" data-filter="failed">Failed</button></div></div>
+      <div class="table-wrap panel"><table><thead><tr><th>ID</th><th>Difficulty</th><th>Question</th><th>Recall</th><th>Faith.</th><th>Overall</th><th>Status</th></tr></thead><tbody id="case-body"></tbody></table></div>
+    </section>
+
+    <section id="failures" class="section">
+      <div class="section-head"><div><p class="eyebrow">FAILURE ANALYSIS</p><h2>Turn failures into a roadmap</h2></div><p>Prioritize safety and grounding before optimizing average scores.</p></div>
+      <div class="failure-layout"><article class="panel"><div class="panel-label">FAILURE TAXONOMY</div><div id="failure-bars"></div></article><article class="panel recommendations"><div class="panel-label">NEXT ACTIONS</div><ol><li><b>Ground every claim</b><span>Add entailment and authority checks.</span></li><li><b>Structure safe refusals</b><span>Refuse, explain, and redirect.</span></li><li><b>Expand cross-policy retrieval</b><span>Fetch linked refund and scholarship rules.</span></li></ol></article></div>
+    </section>
+  </main>
+
+  <dialog id="case-dialog"><button class="close" aria-label="Close">×</button><div id="dialog-content"></div></dialog>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -316,3 +316,14 @@ Bonus không thay thế phần điểm bắt buộc:
 - [ ] `reflection.md` có ba 5 Whys analyses và improvement log.
 - [ ] `solution/solution.py` là bản hoàn thiện của `template.py`.
 - [ ] Không commit `.env`, API key hoặc dữ liệu giảng viên cung cấp ngoài repo.
+## Presentation demo
+
+Launch the artifact-backed evaluation dashboard:
+
+```powershell
+.\.venv\Scripts\python.exe demo_server.py
+```
+
+The browser opens at `http://127.0.0.1:8080/demo/`. The dashboard reads the
+current files in `artifacts/`, so rerunning the benchmark automatically updates
+the presentation. Click any case row to inspect its answer and retrieved evidence.
